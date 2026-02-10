@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcode Scanner Saya</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; background: #f4f4f4; }
+        #reader { width: 100%; max-width: 500px; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        #result { margin-top: 20px; padding: 15px; background: #fff; border-left: 5px solid #007bff; width: 80%; word-wrap: break-word; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+    <h2>Barcode & QR Scanner</h2>
+    
+    <div id="reader"></div>
+
+    <div id="result">
+        <strong>Hasil Scan:</strong> <span id="output">Menunggu scan...</span>
+    </div>
+
+    <script>
+        function onScanSuccess(decodedText, decodedResult) {
+            // Menampilkan hasil di layar
+            document.getElementById('output').innerText = decodedText;
+            console.log(`Code scanned = ${decodedText}`, decodedResult);
+            
+            // Opsional: Berhenti scan setelah berhasil
+            // html5QrcodeScanner.clear();
+        }
+
+        function onScanFailure(error) {
+            // Kamu bisa abaikan error ini agar konsol tidak penuh
+            // console.warn(`Code scan error = ${error}`);
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader", 
+            { fps: 10, qrbox: {width: 250, height: 150} }, 
+            /* verbose= */ false
+        );
+        
+        html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+    </script>
+</body>
+</html>
